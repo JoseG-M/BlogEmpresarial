@@ -1,0 +1,234 @@
+/* Variables de diseño */
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text-color: #333;
+    --text-light: #666;
+    --text-lighter: #999;
+    --white: #ffffff;
+    --gray-bg: #f8fafc;
+    --border-radius: 12px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Estilos base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gray-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Contenedor principal */
+.card-container {
+    width: 100%;
+    max-width: 420px;
+    perspective: 1000px;
+}
+
+/* Tarjeta de blog */
+.blog-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    position: relative;
+    transition: var(--transition);
+    transform-style: preserve-3d;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Contenedor de imagen */
+.card-image-container {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.blog-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* Superposición de imagen */
+.image-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+/* Etiqueta de categoría */
+.category-tag {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: var(--border-radius);
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* Contenido de la tarjeta */
+.card-content {
+    padding: 25px;
+}
+
+.meta-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: var(--text-lighter);
+}
+
+.meta-info i {
+    margin-right: 5px;
+    color: var(--primary-color);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    margin: 0 0 15px;
+    color: var(--text-color);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.blog-card:hover .card-title {
+    color: var(--primary-color);
+}
+
+.card-excerpt {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-size: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Información del autor */
+.author-info {
+    display: flex;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    position: relative;
+}
+
+.author-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-right: 15px;
+}
+
+.author-details {
+    flex: 1;
+}
+
+.author-name {
+    font-size: 15px;
+    margin: 0 0 3px;
+    font-weight: 600;
+}
+
+.author-title {
+    font-size: 13px;
+    margin: 0;
+    color: var(--text-lighter);
+}
+
+.read-more {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.read-more:hover {
+    background: var(--primary-dark);
+    transform: translateX(5px);
+}
+
+/* Efecto hover */
+.card-hover-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0) 100%);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.blog-card:hover .card-hover-effect {
+    opacity: 1;
+}
+
+/* Efectos de animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.blog-card {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card-content {
+        padding: 20px;
+    }
+    
+    .card-title {
+        font-size: 1.2rem;
+    }
+    
+    .author-image {
+        width: 45px;
+        height: 45px;
+    }
+}

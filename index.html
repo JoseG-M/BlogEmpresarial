@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Blog Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="blog-card.css">
+</head>
+<body>
+    <div class="card-container">
+        <article class="blog-card">
+            <!-- Imagen principal con superposición -->
+            <div class="card-image-container">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Reunión empresarial" class="card-image">
+                
+                <!-- Superposición de imagen (badge) -->
+                <div class="image-overlay">
+                    <span>Tendencia</span>
+                </div>
+                
+                <!-- Categoría -->
+                <div class="category-tag">
+                    <span>Tecnología</span>
+                </div>
+            </div>
+
+            <!-- Contenido de la tarjeta -->
+            <div class="card-content">
+                <div class="meta-info">
+                    <span class="date"><i class="far fa-calendar-alt"></i> 15 Junio 2023</span>
+                    <span class="reading-time"><i class="far fa-clock"></i> 5 min lectura</span>
+                </div>
+                
+                <h2 class="card-title">Transformación Digital: Estrategias para Empresas</h2>
+                
+                <p class="card-excerpt">Descubre cómo implementar soluciones tecnológicas efectivas para modernizar tu negocio y mantenerte competitivo en el mercado actual.</p>
+                
+                <!-- Autor -->
+                <div class="author-info">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="José García" class="author-image">
+                    <div class="author-details">
+                        <h4 class="author-name">José García</h4>
+                        <p class="author-title">Ingeniero en Sistemas</p>
+                    </div>
+                    <button class="read-more">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Efecto hover -->
+            <div class="card-hover-effect"></div>
+        </article>
+    </div>
+</body>
+</html>
